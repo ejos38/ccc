@@ -43,7 +43,7 @@
 
         /* Alignement direct des styles sur vos codes officiels de l'agenda */
         .badge-niveau.E-Bleu.actif { background: #5b95f9 !important; color: white !important; border-color: #5b95f9 !important; }
-        .badge-niveau.E-Rouge.actif { background: #eb8bbd !important; color: white !important; border-color: #eb8bbd !important; }
+        .badge-niveau.E-Rouge.actif, .badge-niveau.E-Orange.actif { background: #ef8a1f !important; color: white !important; border-color: #ef8a1f !important; }
         .badge-niveau.P-Rouge.actif { background: #ee4545 !important; color: white !important; border-color: #ee4545 !important; }
         .badge-niveau.P-Noir.actif { background: #434343 !important; color: white !important; border-color: #434343 !important; }
         
@@ -60,7 +60,7 @@
         
         /* Alignement direct des fonds pastels sur vos codes officiels de l'agenda */
         .box-details.fond-E-Bleu { background-color: #f0f4ff !important; border-left-color: #5b95f9 !important; }
-        .box-details.fond-E-Rouge { background-color: #fff0f6 !important; border-left-color: #eb8bbd !important; }
+        .box-details.fond-E-Rouge, .box-details.fond-E-Orange { background-color: #fff4e6 !important; border-left-color: #ef8a1f !important; }
         .box-details.fond-P-Rouge { background-color: #fff5f5 !important; border-left-color: #ee4545 !important; }
         .box-details.fond-P-Noir { background-color: #f1f3f5 !important; border-left-color: #434343 !important; }
  	
@@ -87,7 +87,7 @@
         .table-participants th { padding: 10px 4px; font-size: 12px; font-weight: bold; }
         .th-nom { background-color: #b7e1cd !important; color: #000000 !important; }
         .th-bleu { background-color: #5b95f9 !important; color: #ffffff !important; }
-        .th-erouge { background-color: #eb8bbd !important; color: #ffffff !important; }
+        .th-erouge { background-color: #ef8a1f !important; color: #ffffff !important; }
         .th-prouge { background-color: #ee4545 !important; color: #ffffff !important; }
         .th-noir { background-color: #434343 !important; color: #ffffff !important; }
         
@@ -159,20 +159,20 @@
     <form id="form-inscription">
         <table id="table-formulaire" style="margin-bottom: 15px;">
             <thead>
-                <tr><th style="width: 36%;">Nom Prénom</th><th>E-Bleu</th><th>E-Rouge</th><th>P-Rouge</th><th>P-Noir</th></tr>
+                <tr><th style="width: 36%;">Nom Prénom</th><th>Bleu</th><th>Orange</th><th>Rouge</th><th>Noir</th></tr>
             </thead>
             <tbody>
                 <tr>
                     <td><input type="text" id="nom" style="width:95%; padding:4px;" required placeholder="Ex: Jean Dupont"></td>
                     <td><input type="radio" name="niveau" value="E-Bleu"></td>
-                    <td><input type="radio" name="niveau" value="E-Rouge"></td>
+                    <td><input type="radio" name="niveau" value="E-Orange"></td>
                     <td><input type="radio" name="niveau" value="P-Rouge"></td>
                     <td><input type="radio" name="niveau" value="P-Noir"></td>
                 </tr>
             </tbody>
         </table>
         <div style="margin-bottom:25px;">
-            <button type="submit" id="btn-valider">Valider</button>
+            <button type="submit" id="btn-valider">Enregistrer</button>
             <button type="button" id="btn-annuler" class="btn-danger">Annuler mon inscription</button>
         </div>
     </form>
@@ -184,10 +184,10 @@
             <thead>
                 <tr>
                     <th class="th-nom" style="width: 36%; text-align: left; padding: 10px 4px; font-size: 12px; font-weight: bold;">Nom Prénom (<span id="total-general">0</span>)</th>
-                    <th class="th-bleu" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">E-Bleu <span class="nb" id="count-bleu">(0)</span></th>
-                    <th class="th-erouge" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">E-Rouge <span class="nb" id="count-erouge">(0)</span></th>
-                    <th class="th-prouge" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">P-Rouge <span class="nb" id="count-prouge">(0)</span></th>
-                    <th class="th-noir" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">P-Noir <span class="nb" id="count-noir">(0)</span></th>
+                    <th class="th-bleu" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Bleu <span class="nb" id="count-bleu">(0)</span></th>
+                    <th class="th-erouge" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Orange <span class="nb" id="count-erouge">(0)</span></th>
+                    <th class="th-prouge" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Rouge <span class="nb" id="count-prouge">(0)</span></th>
+                    <th class="th-noir" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Noir <span class="nb" id="count-noir">(0)</span></th>
                 </tr>
             </thead>
             <tbody id="liste-participants">
@@ -220,6 +220,10 @@
         let cacheJoursSemaine = new Array();
         let idUniqueActif = "";
         let niveauSelectionneActif = "";
+
+        // Codes de l'Agenda : E-Bleu, E-Orange, P-Rouge, P-Noir (E-Rouge = ancien code, encore reconnu)
+        const NOM_AFFICHE = { "E-Bleu": "Bleu", "E-Orange": "Orange", "E-Rouge": "Orange", "P-Rouge": "Rouge", "P-Noir": "Noir" };
+        const nomNiveau = n => NOM_AFFICHE[n] || n;
 
         // FORMULE ANTI-BUG DES DATES SÉCURISÉE (ORDRE : ANNÉE, MOIS, JOUR BLINDÉ)
         function formaterDateOption(d) {
@@ -294,7 +298,7 @@
             parcoursValides.forEach((p, idx) => {
                 const badge = document.createElement('div'); 
                 badge.className = "badge-niveau " + p.niveau; // Liaison directe avec le CSS (E-Bleu, E-Rouge, etc.)
-                badge.innerText = p.niveau;
+                badge.innerText = nomNiveau(p.niveau);
                 
                 badge.onclick = function() {
                     document.querySelectorAll('.badge-niveau').forEach(b => b.classList.remove('actif')); 
@@ -310,7 +314,7 @@
                         openrunnerLink = "<a href='" + urlComplete + "' target='_blank'>Tracé OpenRunner</a>";
                     }
                     let kmTxt = p.km ? p.km.toString().trim() + " km" : "N/C"; let denivTxt = p.deniv ? p.deniv.toString().trim() + " m D+" : "N/C";
-                    blocDetails.innerHTML = "<strong>Départ :</strong> " + (p.depart || "N/C") + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Pilote :</strong> " + (p.pilote || "Non désigné") + "<br>" + 
+                    blocDetails.innerHTML = "<strong>Départ :</strong> " + (p.depart || "N/C") + (p.pilote ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Pilote :</strong> " + p.pilote : "") + (p.temps ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Temps estimé :</strong> " + p.temps : "") + "<br>" + 
                         "<strong>Circuit :</strong> " + openrunnerLink + " (" + kmTxt + " / " + denivTxt + ") &nbsp;•&nbsp; " + p.circuit;
                     
                     const radioBouton = document.querySelector('input[name="niveau"][value="' + p.niveau + '"]');
@@ -340,7 +344,7 @@
             
             // FILTRAGE ET COCHES SÉCURISÉES SUR LES CODES BRUTS DU SCRIPT GOOGLE
             const estN1 = (niveau === "E-Bleu" || niveau === "Endurance Bleu");
-            const estN2 = (niveau === "E-Rouge" || niveau === "Endurance Rouge");
+            const estN2 = (niveau === "E-Orange" || niveau === "Endurance Orange" || niveau === "E-Rouge" || niveau === "Endurance Rouge");
             const estN3 = (niveau === "P-Rouge" || niveau === "Performance Rouge");
             const estN4 = (niveau === "P-Noir" || niveau === "Performance Noir");
             
