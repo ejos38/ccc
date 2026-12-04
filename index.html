@@ -452,29 +452,31 @@
     </script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    // 1. Repérage du champ texte et du bouton "Enregistrer"
-    const champNom = document.querySelector('input[placeholder*="Nom"]') || document.querySelector('input[type="text"]');
-    const boutonEnregistrer = Array.from(document.querySelectorAll('button, input[type="button"], input[type="submit"]'))
-                                   .find(el => (el.textContent || el.value || '').includes('Enregistrer'));
+    const champNom = document.getElementById("nom");
+    const btnValider = document.getElementById("btn-valider");
 
     if (!champNom) return;
 
-    // 2. Au chargement : remplir le champ si un nom est mémorisé
+    // 1. Au chargement : restaurer le nom mémorisé
     const nomMemorise = localStorage.getItem("cycliste_ccc");
     if (nomMemorise) {
         champNom.value = nomMemorise;
     }
 
-    // 3. Au clic sur "Enregistrer" : mémoriser le nom
-    if (boutonEnregistrer) {
-        boutonEnregistrer.addEventListener("click", function() {
-            const valeur = champNom.value.trim();
-            if (valeur !== "") {
-                localStorage.setItem("cycliste_ccc", valeur);
+    // 2. Sauvegarder dès la saisie OU lors de la validation
+    champNom.addEventListener("input", function() {
+        localStorage.setItem("cycliste_ccc", champNom.value.trim());
+    });
+
+    if (btnValider) {
+        btnValider.addEventListener("click", function() {
+            if (champNom.value.trim() !== "") {
+                localStorage.setItem("cycliste_ccc", champNom.value.trim());
             }
         });
     }
 });
 </script>
+
 </body>
 </html>
