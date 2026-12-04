@@ -450,5 +450,31 @@
 
         chargerDonnees();
     </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Repérage du champ texte et du bouton "Enregistrer"
+    const champNom = document.querySelector('input[placeholder*="Nom"]') || document.querySelector('input[type="text"]');
+    const boutonEnregistrer = Array.from(document.querySelectorAll('button, input[type="button"], input[type="submit"]'))
+                                   .find(el => (el.textContent || el.value || '').includes('Enregistrer'));
+
+    if (!champNom) return;
+
+    // 2. Au chargement : remplir le champ si un nom est mémorisé
+    const nomMemorise = localStorage.getItem("cycliste_ccc");
+    if (nomMemorise) {
+        champNom.value = nomMemorise;
+    }
+
+    // 3. Au clic sur "Enregistrer" : mémoriser le nom
+    if (boutonEnregistrer) {
+        boutonEnregistrer.addEventListener("click", function() {
+            const valeur = champNom.value.trim();
+            if (valeur !== "") {
+                localStorage.setItem("cycliste_ccc", valeur);
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>
