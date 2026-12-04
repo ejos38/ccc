@@ -450,33 +450,48 @@
 
         chargerDonnees();
     </script>
+
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-    const champNom = document.getElementById("nom");
-    const btnValider = document.getElementById("btn-valider");
+(function() {
+    const CLE_STORAGE = "cycliste_ccc";
 
-    if (!champNom) return;
-
-    // 1. Au chargement : restaurer le nom mémorisé
-    const nomMemorise = localStorage.getItem("cycliste_ccc");
-    if (nomMemorise) {
-        champNom.value = nomMemorise;
+    function obtenirChamps() {
+        return {
+            nom: document.getElementById("nom"),
+            comm: document.getElementById("input-comm-nom") || document.querySelector(".input-comm-nom")
+        };
     }
 
-    // 2. Sauvegarder dès la saisie OU lors de la validation
-    champNom.addEventListener("input", function() {
-        localStorage.setItem("cycliste_ccc", champNom.value.trim());
+    function remplirDepuisMemoire() {
+        const nomMemorise = localStorage.getItem(CLE_STORAGE);
+        if (!nomMemorise) return;
+
+        const champs = obtenirChamps();
+        if (champs.nom && !champs.nom.value) champs.nom.value = nomMemorise;
+        if (champs.comm && !champs.comm.value) champs.comm.value = nomMemorise;
+    }
+
+    function synchroniser(valeur, source) {
+        localStorage.setItem(CLE_STORAGE, valeur.trim());
+        const champs = obtenirChamps();
+        if (champs.nom && source !== champs.nom) champs.nom.value = valeur;
+        if (champs.comm && source !== champs.comm) champs.comm.value = valeur;
+    }
+
+    // 1. Remplir dès que le HTML est prêt, puis une seconde fois quand tout est chargé
+    document.addEventListener("DOMContentLoaded", remplirDepuisMemoire);
+    window.addEventListener("load", remplirDepuisMemoire);
+
+    // 2. Écouter la saisie sur les deux champs (même s'ils sont créés dynamiquement)
+    document.addEventListener("input", function(e) {
+        if (e.target.id === "nom" || e.target.id === "input-comm-nom" || e.target.classList.contains("input-comm-nom")) {
+            synchroniser(e.target.value, e.target);
+        }
     });
-
-    if (btnValider) {
-        btnValider.addEventListener("click", function() {
-            if (champNom.value.trim() !== "") {
-                localStorage.setItem("cycliste_ccc", champNom.value.trim());
-            }
-        });
-    }
-});
+})();
 </script>
+
+
 
 </body>
 </html>
