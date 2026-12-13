@@ -1,497 +1,123 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscriptions CCC</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 10px auto; padding: 10px; color: #333; }
-        .zone-entete { display: flex; flex-direction: column; gap: 15px; margin-bottom: 5px !important; }
-        .zone-onglets { display: flex; gap: 6px; flex-wrap: wrap; }
-        .onglet { background: #f1f3f5; color: #495057; border: 1px solid #ced4da; padding: 8px 12px; font-weight: bold; font-size: 12px; border-radius: 4px; cursor: pointer; }
-        .onglet.actif { background: #007BFF; color: white; border-color: #007BFF; }
-        
-	/* FORCE ce bloc à s'étirer au maximum pour occuper tout l'espace de gauche */
-        .bloc-affichage-carrousel { 
-            display: flex; 
-            flex-direction: column; 
-            flex: 1 !important; /* Prend tout le reste de la largeur disponible */
-            min-width: 0; /* Sécurité anti-débordement pour le navigateur */
-        }
-         /* Verrouillage de la barre pour aligner horizontalement les 4 badges */
-        .barre-niveaux-carrousel { 
-            display: flex; 
-            gap: 5px; 
-            margin-bottom: 0px; 
-            flex-wrap: nowrap !important; /* Interdit formellement le saut à la ligne */
-        }
-
-          .badge-niveau { 
-            padding: 5px 6px !important; /* Ressert les bords gauche/droite pour gagner les pixels manquants */
-            font-size: 11px; 
-            font-weight: bold; 
-            border-radius: 4px 4px 0 0; 
-            border: 1px solid #ccc; 
-            border-bottom: none; 
-            cursor: pointer; 
-            background: #e9ecef; 
-            color: #495057; 
-            transition: all 0.2s; 
-            white-space: nowrap; /* Empêche le texte de se couper */
-        }
-
-
-        /* Alignement direct des styles sur vos codes officiels de l'agenda */
-        .badge-niveau.E-Bleu.actif { background: #5b95f9 !important; color: white !important; border-color: #5b95f9 !important; }
-        .badge-niveau.E-Rouge.actif, .badge-niveau.E-Orange.actif { background: #ef8a1f !important; color: white !important; border-color: #ef8a1f !important; }
-        .badge-niveau.P-Rouge.actif { background: #ee4545 !important; color: white !important; border-color: #ee4545 !important; }
-        .badge-niveau.P-Noir.actif { background: #434343 !important; color: white !important; border-color: #434343 !important; }
-        
-         /* Maintien strict du face-à-face horizontal entre le bloc et le logo */
-        .conteneur-details-logo { 
-            display: flex; 
-            flex-direction: row !important; /* Force le maintien côte à côte */
-            justify-content: space-between;
-            align-items: flex-end; /* Aligne le bas du logo avec le bas de la boîte */
-            gap: 12px; 
-            width: 100%; 
-        }
-        .box-details { flex: 1; background: #f8f9fa; border-left: 4px solid #007BFF; padding: 12px; font-size: 13.5px; border-radius: 0 4px 4px 4px; line-height: 1.6; transition: all 0.2s; }
-        
-        /* Alignement direct des fonds pastels sur vos codes officiels de l'agenda */
-        .box-details.fond-E-Bleu { background-color: #f0f4ff !important; border-left-color: #5b95f9 !important; }
-        .box-details.fond-E-Rouge, .box-details.fond-E-Orange { background-color: #fff4e6 !important; border-left-color: #ef8a1f !important; }
-        .box-details.fond-P-Rouge { background-color: #fff5f5 !important; border-left-color: #ee4545 !important; }
-        .box-details.fond-P-Noir { background-color: #f1f3f5 !important; border-left-color: #434343 !important; }
- 	
-	/* Verrouillage strict de la largeur du logo pour qu'il ne pousse plus son voisin */
-        .logo-club { 
-            width: 80px !important; 
-            height: 80px !important; 
-            flex-shrink: 0 !important; 
-            border-radius: 50%; 
-            object-fit: cover; 
-            margin-bottom: 2px; 
-        }
-        .consigne-inscription { font-size: 13px; color: #555; font-style: italic; margin: 2px 0 2px 0 !important; padding: 0 !important; display: block; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ccc; padding: 6px; text-align: center; font-size: 13px; }
-        th { background: #e9ecef; }
-        
-        /* Masquage propre du choix des boutons radios du haut */
-        #table-formulaire th:not(:first-child), #table-formulaire td:not(:first-child) { display: none !important; }
-        #table-formulaire { width: 100% !important; table-layout: fixed; }
-        #table-formulaire th:first-child, #table-formulaire td:first-child { width: 100% !important; text-align: left; }
-        
-        .table-participants { width: 100%; border-collapse: collapse; margin-top: 15px; table-layout: fixed; }
-        .table-participants th { padding: 10px 4px; font-size: 12px; font-weight: bold; }
-        .th-nom { background-color: #b7e1cd !important; color: #000000 !important; }
-        .th-bleu { background-color: #5b95f9 !important; color: #ffffff !important; }
-        .th-erouge { background-color: #ef8a1f !important; color: #ffffff !important; }
-        .th-prouge { background-color: #ee4545 !important; color: #ffffff !important; }
-        .th-noir { background-color: #434343 !important; color: #ffffff !important; }
-        
-       .table-participants { 
-            width: 100%; 
-            border-collapse: collapse; 
-            table-layout: fixed; 
-        }
-        .table-participants td { 
-            padding: 8px; 
-            border: 1px solid #ccc; 
-            text-align: center; 
-            font-size: 13px; 
-        }
-
-
-
-
-        .gauche { text-align: left !important; font-weight: bold; }
-        .btn-danger { background: #DC3545; display: none; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 15px; }
-        button { background: #007BFF; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
-        .nb { display: block; font-weight: bold; font-size: 11px; margin-top: 4px; color: inherit; }
-        
-        /* 1. SUPPRESSION DE L'ASCENSEUR DU TABLEAU DES PARTICIPANTS */
-        .zone-ascenseur { 
-            width: 100%; 
-            max-height: none !important; /* Supprime la limite de hauteur */
-            overflow: visible !important; /* Rend le tableau entièrement visible */
-        }
-
-        /* 2. SUPPRESSION DE L'ASCENSEUR DE LA ZONE DES COMMENTAIRES */
-        .zone-ascenseur-comm { 
-            border: 1px solid #ced4da; 
-            background-color: #f0f4f8; 
-            padding: 10px; 
-            border-radius: 6px; 
-            margin-bottom: 12px; 
-            margin-top: 10px; 
-            max-height: none !important; /* Supprime la limite de hauteur */
-            overflow: visible !important; /* Rend les échanges entièrement visibles */
-        }
-
-
-        .titre-section-comm { font-size: 14px; font-weight: bold; margin: 4px 0 8px 0 !important; color: #495057; display: flex; align-items: center; }
-        .pastille-jaune { width: 12px; height: 12px; background-color: #FFD700; border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 4px rgba(255, 215, 0, 0.5); }
-        .ligne-comm { background: #ffffff; border: 1px solid #e1e8ed; border-radius: 5px; margin: 0 0 5px 0; text-align: left; line-height: 1.3; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
-        .bulle-nom { color: #0056b3; font-weight: bold; }
-        .form-comm-horizontal { display: flex; flex-direction: row; gap: 10px; width: 100%; margin-bottom: 8px; }
-        .input-comm-nom { width: 25%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box; }
-        .input-comm-msg { width: 75%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box; }
-        .zone-bouton-comm { display: flex !important; justify-content: flex-end !important; width: 100%; margin-bottom: 4px !important; }
-        .zone-bouton-comm button { background-color: #28a745 !important; color: white !important; font-weight: bold; border: none; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
-        .no-sortie { color: #dc3545; font-style: italic; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCC - Agenda Route</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #f4f6f8;
+    }
+    header {
+      background: #0b5394;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-planifier {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-planifier:hover { background: #1d4ed8; }
+    .btn-inscription {
+      background: #16a34a;
+      color: white;
+    }
+    .btn-inscription:hover { background: #15803d; }
+    .btn-rafraichir {
+      background: rgba(255, 255, 255, 0.18);
+      color: white;
+    }
+    .btn-rafraichir:hover { background: rgba(255, 255, 255, 0.28); }
+    #statut {
+      font-size: 0.85rem;
+      color: #dbeafe;
+      margin-right: 6px;
+      display: none;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: white;
+    }
+  </style>
 </head>
 <body>
-    <div class="zone-entete">
-        <div id="barre-onglets" class="zone-onglets"></div>
-        <div class="conteneur-details-logo">
-            <div class="bloc-affichage-carrousel">
-                <div id="carrousel-boutons" class="barre-niveaux-carrousel"></div>
-                <div id="bloc-details-parcours" class="box-details">⏳ Connexion au serveur du club en cours...</div>
-            </div>
-            <img src="icone_CCC.jpg" alt="Logo CCC" class="logo-club">
-        </div>
-        <p class="consigne-inscription">Pour s'inscrire sélectionner une date puis un parcours et saisissez votre nom complet.</p>
+
+  <header>
+    <h1>Agenda des sorties Route</h1>
+    <div class="actions">
+      <span id="statut">Mise à jour de l'agenda…</span>
+      <button type="button" class="btn-rafraichir" onclick="rafraichirAgenda()">↻ Actualiser</button>
+      <button type="button" class="btn-inscription" onclick="ouvrirInscription()">Inscription</button>
+      <button type="button" class="btn-planifier" onclick="ouvrirBanque()">+ Planifier une sortie</button>
     </div>
+  </header>
 
-    <form id="form-inscription">
-        <table id="table-formulaire" style="margin-bottom: 15px;">
-            <thead>
-                <tr><th style="width: 36%;">Nom Prénom</th><th>Bleu</th><th>Orange</th><th>Rouge</th><th>Noir</th></tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><input type="text" id="nom" style="width:95%; padding:4px;" required placeholder="Ex: Jean Dupont"></td>
-                    <td><input type="radio" name="niveau" value="E-Bleu"></td>
-                    <td><input type="radio" name="niveau" value="E-Orange"></td>
-                    <td><input type="radio" name="niveau" value="P-Rouge"></td>
-                    <td><input type="radio" name="niveau" value="P-Noir"></td>
-                </tr>
-            </tbody>
-        </table>
-        <div style="margin-bottom:25px;">
-            <button type="submit" id="btn-valider">Enregistrer</button>
-            <button type="button" id="btn-annuler" class="btn-danger">Annuler mon inscription</button>
-        </div>
-    </form>
+  <iframe id="cadre-agenda" src="https://google.com"></iframe>
 
-    <!-- LIBELLÉS EN DUR MODIFIABLES EN DIRECT ICI -->
-        <!-- TABLEAU UNIQUE SÉCURISÉ CONTRE LES DÉCALAGES SUR MAC -->
-    <div class="zone-ascenseur" style="margin-top: 15px;">
-        <table class="table-participants" style="table-layout: fixed; width: 100%;">
-            <thead>
-                <tr>
-                    <th class="th-nom" style="width: 36%; text-align: left; padding: 10px 4px; font-size: 12px; font-weight: bold;">Nom Prénom (<span id="total-general">0</span>)</th>
-                    <th class="th-bleu" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Bleu <span class="nb" id="count-bleu">(0)</span></th>
-                    <th class="th-erouge" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Orange <span class="nb" id="count-erouge">(0)</span></th>
-                    <th class="th-prouge" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Rouge <span class="nb" id="count-prouge">(0)</span></th>
-                    <th class="th-noir" style="width: 16%; padding: 10px 4px; font-size: 12px; font-weight: bold;">Noir <span class="nb" id="count-noir">(0)</span></th>
-                </tr>
-            </thead>
-            <tbody id="liste-participants">
-                <!-- Les lignes de José, Freddy, etc. vont se dessiner ici -->
-            </tbody>
-        </table>
-    </div>
+  <script>
+    const URL_BASE_AGENDA = "https://google.com";
+    const URL_INSCRIPTION = "https://ejos38.github.io/ccc/inscrire.html";
+    const iframe = document.getElementById("cadre-agenda");
+    const statut = document.getElementById("statut");
 
-
-    <div style="height: 25px; clear: both;"></div>
-
-    <form id="form-commentaire" class="form-comm-horizontal">
-        <input type="text" id="comm-nom" class="input-comm-nom" required placeholder="Votre Nom">
-        <input type="text" id="comm-msg" class="input-comm-msg" required placeholder="Écrivez un commentaire public...">
-    </form>
-    <div class="zone-bouton-comm">
-        <button type="submit" form="form-commentaire">Envoyer mon commentaire</button>
-    </div>
-
-    <div class="titre-section-comm">
-        <span class="pastille-jaune"></span> 💬 Échanges & Commentaires
-    </div>
-    <div class="zone-ascenseur-comm" id="liste-commentaires"></div>
-   
- <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzVreBXDKZ__mtZvnQrxz6tsOCrb4wX2_-rUpLWAUuxakv7Pli1hGlWAFAMVC16M4BoPg/exec";
-        
-        let cacheInscrits = new Array();
-        let cacheCommentaires = new Array();
-        let cacheJoursSemaine = new Array();
-        let idUniqueActif = "";
-        let niveauSelectionneActif = "";
-
-        // Codes de l'Agenda : E-Bleu, E-Orange, P-Rouge, P-Noir (E-Rouge = ancien code, encore reconnu)
-        const NOM_AFFICHE = { "E-Bleu": "Bleu", "E-Orange": "Orange", "E-Rouge": "Orange", "P-Rouge": "Rouge", "P-Noir": "Noir" };
-        const nomNiveau = n => NOM_AFFICHE[n] || n;
-
-        // FORMULE ANTI-BUG DES DATES SÉCURISÉE (ORDRE : ANNÉE, MOIS, JOUR BLINDÉ)
-        function formaterDateOption(d) {
-            if (!d) return "";
-            const p = d.split('/'); if (p.length !== 3) return d;
-            const dateObj = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
-            return dateObj.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-        }
-
-        async function chargerDonnees() {
-            try {
-                const res = await fetch(API_URL); 
-                const data = await res.json();
-                cacheInscrits = data.inscrits || new Array(); 
-                cacheCommentaires = data.commentaires || new Array(); 
-                cacheJoursSemaine = data.jours || new Array();
-                
-                const barre = document.getElementById('barre-onglets'); 
-                barre.innerHTML = "";
-                
-                cacheJoursSemaine.forEach((j, idx) => {
-                    const btn = document.createElement('button'); 
-                    btn.type = "button"; btn.className = "onglet"; btn.id = "btn_" + j.idUnique;
-                    btn.innerText = formaterDateOption(j.date); 
-                    btn.onclick = function() { basculerJour(j.idUnique); };
-                    barre.appendChild(btn); 
-                    if (idx === 0) idUniqueActif = j.idUnique;
-                });
-                
-                const bActif = document.getElementById("btn_" + idUniqueActif); 
-                if (bActif) bActif.classList.add('actif');
-                
-                afficherDetailsEtInscrits();
-            } catch (e) { console.error(e); }
-        }
-
-        function basculerJour(idUnique) {
-            document.querySelectorAll('.onglet').forEach(b => b.classList.remove('actif'));
-            const bActif = document.getElementById("btn_" + idUnique); if (bActif) bActif.classList.add('actif');
-            idUniqueActif = idUnique; afficherDetailsEtInscrits();
-        }
-
-        function afficherDetailsEtInscrits() {
-            const jourData = cacheJoursSemaine.find(j => j.idUnique === idUniqueActif);
-            const blocDetails = document.getElementById('bloc-details-parcours');
-            const barreBoutons = document.getElementById('carrousel-boutons');
-            const btnValider = document.getElementById('btn-valider');
-            const formCommentaire = document.getElementById('form-commentaire');
-            const inputCommNom = document.getElementById('comm-nom'); const inputCommMsg = document.getElementById('comm-msg');
-            const btnCommenter = formCommentaire ? formCommentaire.querySelector('button') : null;
-
-            if (barreBoutons) barreBoutons.innerHTML = ""; 
-
-            let parcoursValides = new Array();
-            if (jourData && jourData.parcours && jourData.parcours.length > 0) { 
-                parcoursValides = jourData.parcours.filter(p => p.circuit && p.circuit.toString().trim() !== ""); 
-            }
-
-            if (!jourData || parcoursValides.length === 0) {
-                blocDetails.className = "box-details";
-                blocDetails.innerHTML = "<h4>Détails de la journée</h4><span class='no-sortie'>Aucune sortie officielle planifiée ce jour dans l'agenda du club.</span>";
-                if (btnValider) btnValider.disabled = true; document.getElementById('nom').disabled = true;
-                if (formCommentaire) formCommentaire.style.opacity = "0.4";
-                if (inputCommNom) inputCommNom.disabled = true; if (inputCommMsg) inputCommMsg.disabled = true; if (btnCommenter) btnCommenter.disabled = true;
-                filtrerInscrits(); filtrerCommentaires(); return;
-            }
-
-            if (btnValider) btnValider.disabled = false; document.getElementById('nom').disabled = false;
-            if (formCommentaire) formCommentaire.style.opacity = "1";
-            if (inputCommNom) inputCommNom.disabled = false; if (inputCommMsg) inputCommMsg.disabled = false; if (btnCommenter) btnCommenter.disabled = false;
-
-            parcoursValides.forEach((p, idx) => {
-                const badge = document.createElement('div'); 
-                badge.className = "badge-niveau " + p.niveau; // Liaison directe avec le CSS (E-Bleu, E-Rouge, etc.)
-                badge.innerText = nomNiveau(p.niveau);
-                
-                badge.onclick = function() {
-                    document.querySelectorAll('.badge-niveau').forEach(b => b.classList.remove('actif')); 
-                    badge.classList.add('actif');
-                    niveauSelectionneActif = p.niveau;
-                    
-                    blocDetails.className = "box-details fond-" + p.niveau; // Liaison directe avec le fond pastel CSS
-                    
-                    let openrunnerNettoye = p.openrunner ? p.openrunner.toString().trim() : "";
-                    let openrunnerLink = "Tracé N/C";
-                    if (openrunnerNettoye !== "") {
-                        const urlComplete = openrunnerNettoye.startsWith("http") ? openrunnerNettoye : "https://openrunner.com/route-details/" + openrunnerNettoye;
-                        openrunnerLink = "<a href='" + urlComplete + "' target='_blank'>Tracé OpenRunner</a>";
-                    }
-                    let kmTxt = p.km ? p.km.toString().trim() + " km" : "N/C"; let denivTxt = p.deniv ? p.deniv.toString().trim() + " m D+" : "N/C";
-                    blocDetails.innerHTML = "<strong>Départ :</strong> " + (p.depart || "N/C") + (p.pilote ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Pilote :</strong> " + p.pilote : "") + (p.temps ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Temps estimé :</strong> " + p.temps : "") + "<br>" + 
-                        "<strong>Circuit :</strong> " + openrunnerLink + " (" + kmTxt + " / " + denivTxt + ") &nbsp;•&nbsp; " + p.circuit;
-                    
-                    const radioBouton = document.querySelector('input[name="niveau"][value="' + p.niveau + '"]');
-                    if (radioBouton) radioBouton.checked = true;
-                };
-                barreBoutons.appendChild(badge); if (idx === 0) badge.click();
-            });
-            filtrerInscrits(); filtrerCommentaires();
-	   if (document.getElementById('nom').value.trim().length > 2) { document.getElementById('btn-annuler').style.display = "inline-block"; } else { document.getElementById('btn-annuler').style.display = "none"; }
-
-        }
-        function filtrerInscrits() {
-            const tbody = document.getElementById('liste-participants'); tbody.innerHTML = "";
-            let filtres = cacheInscrits.filter(c => c.idUnique === idUniqueActif);
-            if (filtres.length === 0) { tbody.innerHTML = "<tr><td colspan='5' id='ligne-aucun'>Aucun inscrit pour le moment.</td></tr>"; uiCompteurs(); return; }
-            filtres.forEach(c => uiLigne(c.nom, c.niveau)); uiCompteurs();
-        }
-
-        function uiLigne(nom, niveau) {
-            const tbody = document.getElementById('liste-participants');
-            const aucun = tbody.querySelector('tr'); if (aucun && aucun.querySelector('#ligne-aucun')) aucun.remove();
-            let trExistant = null;
-            tbody.querySelectorAll('tr').forEach(tr => { if (tr.querySelector('.gauche').innerText.toLowerCase() === nom.toLowerCase()) trExistant = tr; });
-            
-            const styleVert = "style='width:16%; background-color: #e2f0d9; color: #28a745; font-weight: bold; font-size: 14px;'";
-            const styleNormal = "style='width:16%;'";
-            
-            // FILTRAGE ET COCHES SÉCURISÉES SUR LES CODES BRUTS DU SCRIPT GOOGLE
-            const estN1 = (niveau === "E-Bleu" || niveau === "Endurance Bleu");
-            const estN2 = (niveau === "E-Orange" || niveau === "Endurance Orange" || niveau === "E-Rouge" || niveau === "Endurance Rouge");
-            const estN3 = (niveau === "P-Rouge" || niveau === "Performance Rouge");
-            const estN4 = (niveau === "P-Noir" || niveau === "Performance Noir");
-            
-            const contenu = "<td class='gauche' style='width:36%;'>" + nom + "</td>" +
-                "<td " + (estN1 ? styleVert : styleNormal) + ">" + (estN1 ? "✔️" : "") + "</td>" +
-                "<td " + (estN2 ? styleVert : styleNormal) + ">" + (estN2 ? "✔️" : "") + "</td>" +
-                "<td " + (estN3 ? styleVert : styleNormal) + ">" + (estN3 ? "✔️" : "") + "</td>" +
-                "<td " + (estN4 ? styleVert : styleNormal) + ">" + (estN4 ? "✔️" : "") + "</td>";
-                
-            if (trExistant) { trExistant.innerHTML = contenu; } else { const tr = document.createElement('tr'); tr.innerHTML = contenu; tbody.appendChild(tr); }
-        }
-
-        function uiCompteurs() {
-            // On cible uniquement les lignes du corps du tableau, en ignorant l'en-tête th
-            const lignes = document.getElementById('liste-participants').querySelectorAll('tr');
-            let totalGeneral = 0;
-            let totalBleu = 0;
-            let totalERouge = 0;
-            let totalPRouge = 0;
-            let totalNoir = 0;
-            
-            lignes.forEach(tr => {
-                // Si la ligne indique qu'il n'y a aucun inscrit, on ne compte rien
-                if(tr.querySelector('#ligne-aucun')) return;
-                
-                const tds = tr.querySelectorAll('td');
-                if (tds.length >= 5) {
-                    totalGeneral++;
-                    
-                    // Vérification stricte du texte brut de chaque colonne de présence (1 à 4)
-                    if (tds[1].innerText.trim() === "✔️") totalBleu++; 
-                    if (tds[2].innerText.trim() === "✔️") totalERouge++; 
-                    if (tds[3].innerText.trim() === "✔️") totalPRouge++; 
-                    if (tds[4].innerText.trim() === "✔️") totalNoir++;
-                }
-            });
-            
-            // Injection en temps réel des totaux calculés dans vos en-têtes en dur
-            document.getElementById('total-general').innerText = totalGeneral; 
-            document.getElementById('count-bleu').innerText = "(" + totalBleu + ")"; 
-            document.getElementById('count-erouge').innerText = "(" + totalERouge + ")"; 
-            document.getElementById('count-prouge').innerText = "(" + totalPRouge + ")"; 
-            document.getElementById('count-noir').innerText = "(" + totalNoir + ")";
-        }
-
-
-        function filtrerCommentaires() {
-            const container = document.getElementById('liste-commentaires'); container.innerHTML = "";
-            let filtres = cacheCommentaires.filter(m => m.idUnique === idUniqueActif);
-            if (filtres.length === 0) { container.innerHTML = "<p style='color:#aaa; font-style:italic; font-size:13px; padding:4px;'>Aucun échange pour le moment.</p>"; return; }
-            filtres.forEach(m => { container.innerHTML += "<p class='ligne-comm' style='font-size:13px !important; padding:4px 8px; margin:0 0 5px 0;'><span class='bulle-nom'>[" + m.nom + "]</span> : " + m.message + "</p>"; });
-        }
-
-        document.getElementById('nom').addEventListener('input', function(e) {
-            document.getElementById('btn-annuler').style.display = e.target.value.trim().length > 2 ? "inline-block" : "none";
-        });
-
-          document.getElementById('form-inscription').addEventListener('submit', async function(e) {
-            e.preventDefault(); const btn = document.getElementById('btn-valider'); const inputNom = document.getElementById('nom'); const nom = inputNom.value.trim();
-            if(!nom || !niveauSelectionneActif || !idUniqueActif) return;
-            btn.disabled = true;
-            uiLigne(nom, niveauSelectionneActif);
-            setTimeout(function() {
-                let toutesLesLignes = document.getElementById('liste-participants').querySelectorAll('tr');
-                toutesLesLignes.forEach(tr => {
-                    if (tr.querySelector('.gauche').innerText.toLowerCase() === nom.toLowerCase()) {
-                        tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                });
-            }, 50);
-            cacheInscrits = cacheInscrits.filter(c => !(c.nom.toLowerCase() === nom.toLowerCase() && c.idUnique === idUniqueActif));
-            cacheInscrits.push({ nom: nom, niveau: niveauSelectionneActif, idUnique: idUniqueActif }); uiCompteurs();
-            
-            // ---------------;
-            document.getElementById('comm-nom').value = nom; document.getElementById('btn-annuler').style.display = "inline-block";
-
-            try {
-                await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: "inscrire", nom: nom, niveau: niveauSelectionneActif, idUnique: idUniqueActif }) });
-            } catch(err) { console.error(err); }
-            btn.disabled = false;
-        });
-
-        document.getElementById('btn-annuler').addEventListener('click', async function() {
-            const nom = document.getElementById('nom').value.trim(); if(!nom || !idUniqueActif || !confirm("Annuler l'inscription de " + nom + " ?")) return;
-            const btnA = document.getElementById('btn-annuler'); btnA.disabled = true;
-            cacheInscrits = cacheInscrits.filter(c => !(c.nom.toLowerCase() === nom.toLowerCase() && c.idUnique === idUniqueActif));
-            
-            // CORRECTION : Le nom n'est plus effacé ici, on rafraîchit juste la liste et on cache le bouton
-            filtrerInscrits(); btnA.style.display = "none";
-            
-            try {
-                await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: "annuler", nom: nom, idUnique: idUniqueActif }) });
-            } catch(err) { console.error(err); }
-            btnA.disabled = false;
-        });
-
-
-        document.getElementById('form-commentaire').addEventListener('submit', async function(e) {
-            e.preventDefault(); const cNom = document.getElementById('comm-nom').value.trim(); const cMsg = document.getElementById('comm-msg').value.trim(); if (!cNom || !cMsg || !idUniqueActif) return;
-            cacheCommentaires.push({ nom: cNom, message: cMsg, idUnique: idUniqueActif }); filtrerCommentaires(); document.getElementById('comm-msg').value = "";
-            try { await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: "commenter", nom: cNom, message: cMsg, idUnique: idUniqueActif }) }); } catch(err) { console.error(err); }
-        });
-
-        chargerDonnees();
-    </script>
-
-<script>
-(function() {
-    const CLE_STORAGE = "cycliste_ccc";
-
-    function obtenirChamps() {
-        return {
-            nom: document.getElementById("nom"),
-            comm: document.getElementById("input-comm-nom") || document.querySelector(".input-comm-nom")
-        };
+    function rafraichirAgenda() {
+      statut.style.display = "inline";
+      iframe.src = URL_BASE_AGENDA + "?maj=" + Date.now();
+      setTimeout(() => { statut.style.display = "none"; }, 2500);
     }
 
-    function remplirDepuisMemoire() {
-        const nomMemorise = localStorage.getItem(CLE_STORAGE);
-        if (!nomMemorise) return;
-
-        const champs = obtenirChamps();
-        if (champs.nom && !champs.nom.value) champs.nom.value = nomMemorise;
-        if (champs.comm && !champs.comm.value) champs.comm.value = nomMemorise;
-    }
-
-    function synchroniser(valeur, source) {
-        localStorage.setItem(CLE_STORAGE, valeur.trim());
-        const champs = obtenirChamps();
-        if (champs.nom && source !== champs.nom) champs.nom.value = valeur;
-        if (champs.comm && source !== champs.comm) champs.comm.value = valeur;
-    }
-
-    // 1. Remplir dès que le HTML est prêt, puis une seconde fois quand tout est chargé
-    document.addEventListener("DOMContentLoaded", remplirDepuisMemoire);
-    window.addEventListener("load", remplirDepuisMemoire);
-
-    // 2. Écouter la saisie sur les deux champs (même s'ils sont créés dynamiquement)
-    document.addEventListener("input", function(e) {
-        if (e.target.id === "nom" || e.target.id === "input-comm-nom" || e.target.classList.contains("input-comm-nom")) {
-            synchroniser(e.target.value, e.target);
+    function surveillerOnglet(onglet) {
+      if (!onglet) {
+        alert("Votre navigateur a bloqué l'ouverture de l'onglet. Autorisez les fenêtres pop-up pour ce site.");
+        return;
+      }
+      const surveillance = setInterval(() => {
+        if (onglet.closed) {
+          clearInterval(surveillance);
+          rafraichirAgenda();
         }
-    });
-})();
-</script>
+      }, 500);
+    }
 
+    function ouvrirInscription() {
+      const ongletInscription = window.open(URL_INSCRIPTION, "_blank");
+      surveillerOnglet(ongletInscription);
+    }
 
+    function ouvrirBanque() {
+      const ongletBanque = window.open("rech_banque.html", "_blank");
+      surveillerOnglet(ongletBanque);
+    }
+  </script>
 
 </body>
 </html>
