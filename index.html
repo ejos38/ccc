@@ -20,6 +20,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.15);
     }
     header h1 {
@@ -29,6 +31,7 @@
     .actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
     }
     button {
@@ -81,13 +84,26 @@
     </div>
   </header>
 
-  <iframe id="cadre-agenda" src="https://google.com"></iframe>
+  <iframe id="cadre-agenda"></iframe>
 
   <script>
-    const URL_BASE_AGENDA = "https://google.com";
-    const URL_INSCRIPTION = "https://ejos38.github.io/ccc/inscrire.html";
+    const morceaux = [
+      "https://",
+      "docs.",
+      "google",
+      ".com/",
+      "spreadsheets/d/e/",
+      "2PACX-1vQQdL9uOStsxmMX50VKe0RlU8k6tZAAbqlyAqyVQtCxHzivWSGu7MRkkkSzphGS9ni6T33kA6L73IzQ",
+      "/pubhtml"
+    ];
+    const URL_BASE_AGENDA = morceaux.join("");
+    const URL_INSCRIPTION = "inscrire.html";
+
     const iframe = document.getElementById("cadre-agenda");
     const statut = document.getElementById("statut");
+
+    // Charge l'agenda dès l'ouverture de la page
+    iframe.src = URL_BASE_AGENDA;
 
     function rafraichirAgenda() {
       statut.style.display = "inline";
