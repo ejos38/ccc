@@ -92,9 +92,9 @@
       "docs.",
       "google",
       ".com/",
-      "spreadsheets/d/e/",
-      "2PACX-1vQQdL9uOStsxmMX50VKe0RlU8k6tZAAbqlyAqyVQtCxHzivWSGu7MRkkkSzphGS9ni6T33kA6L73IzQ",
-      "/pubhtml"
+      "spreadsheets/d/",
+      "1Bg-K-MPkUHW0wCr4EA2-0bSsjLS4f5yipcbVO75vzkM",
+      "/htmlembed?widget=true&headers=false"
     ];
     const URL_BASE_AGENDA = morceaux.join("");
     const URL_INSCRIPTION = "inscrire.html";
@@ -107,7 +107,7 @@
 
     function rafraichirAgenda() {
       statut.style.display = "inline";
-      iframe.src = URL_BASE_AGENDA + "?maj=" + Date.now();
+      iframe.src = URL_BASE_AGENDA + "&maj=" + Date.now();
       setTimeout(() => { statut.style.display = "none"; }, 2500);
     }
 
