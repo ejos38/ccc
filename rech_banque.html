@@ -488,7 +488,11 @@ async function envoi(remplacer){
 $("liste").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) ouvrir(+b.dataset.i); });
 $("p-date").addEventListener("change", avertir);
 $("p-niveau").addEventListener("change", avertir);
-$("p-annuler").onclick = () => $("dlg").close();
+$("p-annuler").onclick = () => {
+  $("dlg").close();
+  window.close();
+};
+
 $("frm").addEventListener("submit", ev => { ev.preventDefault(); envoi(false); });
 
 charger();
