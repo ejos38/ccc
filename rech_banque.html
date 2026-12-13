@@ -476,6 +476,8 @@ async function envoi(remplacer){
     $("dlg").close();
     toast("Sortie planifiée dans l’Agenda ✔");
     $("p-valider").disabled = false;
+	// Ferme automatiquement l'onglet du navigateur après 1,5 seconde (le temps de lire le message "✔")
+    setTimeout(() => { window.close(); }, 1500);
   } catch(err){
     console.error(err);
     msg("Impossible d’enregistrer. Réessayez.", "ko");
