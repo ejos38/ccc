@@ -64,12 +64,12 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 
 /* ===== Habillage coloré ===== */
 :root{
-  --n1:#2B6A4C; --n2:#E3B341; --n3:#E07B39; --n4:#B8332B;
+  --n1:#2B6A4C; --n2:#E3B341; --n3:#E07B39; --n4:#B8332B; --n5:#8E3A8E; --n6:#4B2A7B;
   --km:#2F6FA8; --km-bg:#E3EEF8; --dp:#B8571F; --dp-bg:#FBE9DD; --tps:#1E6B4A; --tps-bg:#E2F1E9;
   --teal:#3F9A8B;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --n1:#4FA77C; --n3:#F0925A; --n4:#F08A82;
+  :root{ --n1:#4FA77C; --n3:#F0925A; --n4:#F08A82; --n5:#C77DC7; --n6:#A78BDB;
     --km:#8CC2F0; --km-bg:#1E3246; --dp:#F2A272; --dp-bg:#3A2A20; --tps:#7CCBA2; --tps-bg:#1D3329; }
 }
 header{max-width:none;margin:0;padding:30px max(20px,calc((100% - 1100px)/2)) 24px;
@@ -89,13 +89,38 @@ input:hover,select:hover{border-color:var(--green)}
 .parcours:hover{box-shadow:0 4px 14px rgba(30,77,55,.15);transform:translateY(-1px)}
 .parcours.n1{border-left-color:var(--n1)} .parcours.n2{border-left-color:var(--n2)}
 .parcours.n3{border-left-color:var(--n3)} .parcours.n4{border-left-color:var(--n4)}
+.parcours.n5{border-left-color:var(--n5)} .parcours.n6{border-left-color:var(--n6)}
 .parcours h2{color:var(--green-d)}
 .chiffres{gap:8px}
 .chiffres>div{padding:3px 12px;border-radius:999px}
 .chiffres span{color:inherit;opacity:.85}
 .c-km{background:var(--km-bg);color:var(--km)}
 .c-dp{background:var(--dp-bg);color:var(--dp)}
+.parcours.n1 .c-dp{background:#DDF0E5;color:#1E6B4A}
+.parcours.n2 .c-dp{background:#FBF0CC;color:#85650A}
+.parcours.n3 .c-dp{background:#FCE3D2;color:#B8571F}
+.parcours.n4 .c-dp{background:#F9DCDA;color:#A3302A}
+.parcours.n5 .c-dp{background:#F1DCF1;color:#7A2E7A}
+.parcours.n6 .c-dp{background:#E4DCF3;color:#4B2A7B}
+@media (prefers-color-scheme: dark){
+  .parcours.n1 .c-dp{background:#1D3329;color:#7CCBA2}
+  .parcours.n2 .c-dp{background:#3D3315;color:#F0CB6A}
+  .parcours.n3 .c-dp{background:#40281A;color:#F2A272}
+  .parcours.n4 .c-dp{background:#4A2220;color:#F5A39D}
+  .parcours.n5 .c-dp{background:#40233F;color:#E3A6E3}
+  .parcours.n6 .c-dp{background:#2C2342;color:#BFA9EE}
+}
 .c-t{background:var(--tps-bg);color:var(--tps)}
+.c-t.nv-Bleu{background:#DCEBFA;color:#1F5F9E}
+.c-t.nv-Orange{background:#FDE6D2;color:#B8570F}
+.c-t.nv-Rouge{background:#F9DCDA;color:#A3302A}
+.c-t.nv-Noir{background:#222826;color:#FFFFFF}
+@media (prefers-color-scheme: dark){
+  .c-t.nv-Bleu{background:#1E3A57;color:#9CCBF5}
+  .c-t.nv-Orange{background:#4A2E18;color:#F7B27A}
+  .c-t.nv-Rouge{background:#4A2220;color:#F5A39D}
+  .c-t.nv-Noir{background:#000000;color:#FFFFFF;box-shadow:inset 0 0 0 1px #4A5551}
+}
 .actions a button.secondaire{background:var(--green);color:#fff}
 .actions a button.secondaire:hover{background:var(--green-d)}
 summary{font-weight:600}
@@ -130,12 +155,15 @@ summary{font-weight:600}
         <option value="lt1000">Moins de 1000 m</option>
         <option value="1000-1500">De 1000 à 1500 m</option>
         <option value="1500-2000">De 1500 à 2000 m</option>
-        <option value="gt2000">Plus de 2000 m</option>
+        <option value="2000-2500">De 2000 à 2500 m</option>
+        <option value="2500-3000">De 2500 à 3000 m</option>
+        <option value="gt3000">Plus de 3000 m</option>
       </select></div>
     <div class="groupe-temps">
     <div><label for="f-niveau">Niveau (pour le temps)</label>
       <select id="f-niveau">
         <option>Bleu</option>
+        <option>Orange</option>
         <option selected>Rouge</option>
         <option>Noir</option>
       </select></div>
@@ -170,11 +198,30 @@ summary{font-weight:600}
     <span><i style="background:var(--n1)"></i>&lt; 1000 m</span>
     <span><i style="background:var(--n2)"></i>1000–1500 m</span>
     <span><i style="background:var(--n3)"></i>1500–2000 m</span>
-    <span><i style="background:var(--n4)"></i>&gt; 2000 m</span>
+    <span><i style="background:var(--n4)"></i>2000–2500 m</span>
+    <span><i style="background:var(--n5)"></i>2500–3000 m</span>
+    <span><i style="background:var(--n6)"></i>&gt; 3000 m</span>
   </div>
   <div id="liste" class="liste" aria-live="polite"></div>
 </main>
 
+
+<dialog id="dlg" aria-labelledby="dlg-titre">
+  <h3 id="dlg-titre">Planifier une sortie</h3>
+  <div class="sous" id="dlg-parcours"></div>
+  <form id="frm">
+    <div><label for="p-date">Date</label><select id="p-date"></select></div>
+    <div><label for="p-niveau">Niveau</label><select id="p-niveau"></select></div>
+    <div><label for="p-nom">Nom du pilote</label><input id="p-nom" required autocomplete="name"></div>
+    <div><label for="p-consigne">Consignes de départ</label><textarea id="p-consigne" rows="4"></textarea></div>
+    <div id="msg" aria-live="polite"></div>
+    <div class="btns">
+      <button type="button" class="secondaire" id="p-annuler">Annuler</button>
+      <button type="submit" class="primaire" id="p-valider">Planifier</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // ▼▼ À REMPLACER par l'URL de votre application web Apps Script (se termine par /exec)
@@ -223,23 +270,24 @@ function remplirFiltres(){
   remplirSelect("f-plage","plage",(a,b)=>(num(a)??0)-(num(b)??0));
 }
 
-// Vitesses moyennes (km/h) par niveau et tranche de dénivelé : identiques à getVitesse() du Sheet
+// Mêmes vitesses (km/h), mêmes seuils de dénivelé et même arrondi (5 min) que calculTemps() de l'Agenda Route
 const VITESSES = {
-  Bleu:  { t1:20, t2:18, t3:16, t4:14 },
-  Rouge: { t1:22, t2:20, t3:18, t4:16 },
-  Noir:  { t1:24, t2:22, t3:21, t4:20 }
+  Bleu:   [18, 16, 14, 12],   // E-Bleu
+  Orange: [20, 18, 16, 14],   // E-Orange
+  Rouge:  [22, 20, 18, 16],   // P-Rouge
+  Noir:   [24, 22, 21, 20]    // P-Noir
 };
-function heures(p, niveau){
-  const km = num(p.km);
-  if (!km || km <= 0 || !VITESSES[niveau]) return null;
+function minutes(p, niveau){
+  const km = num(p.km), v = VITESSES[niveau];
+  if (!km || km <= 0 || !v) return null;
   const d = num(p.denivele) ?? 0;
-  const v = VITESSES[niveau];
-  const vitesse = d > 2000 ? v.t4 : d > 1500 ? v.t3 : d > 1000 ? v.t2 : v.t1;
-  return km / vitesse;
+  const vitesse = v[d < 1000 ? 0 : d < 1500 ? 1 : d <= 2000 ? 2 : 3];
+  return Math.round(Math.round(km / vitesse * 60) / 5) * 5;
 }
-function formatTemps(h){
+function heures(p, niveau){ const m = minutes(p, niveau); return m === null ? null : m / 60; }
+function formatTemps(h){            // format de l'Agenda : 2h55
   const mn = Math.round(h * 60);
-  return Math.floor(mn / 60) + " h " + String(mn % 60).padStart(2, "0") + " min";
+  return Math.floor(mn / 60) + "h" + String(mn % 60).padStart(2, "0");
 }
 
 function filtrer(){
@@ -263,7 +311,9 @@ function filtrer(){
       if (dn === "lt1000" && !(d < 1000)) return false;
       if (dn === "1000-1500" && !(d >= 1000 && d < 1500)) return false;
       if (dn === "1500-2000" && !(d >= 1500 && d <= 2000)) return false;
-      if (dn === "gt2000" && !(d > 2000)) return false;
+      if (dn === "2000-2500" && !(d > 2000 && d <= 2500)) return false;
+      if (dn === "2500-3000" && !(d > 2500 && d <= 3000)) return false;
+      if (dn === "gt3000" && !(d > 3000)) return false;
     }
     const texte = norm(Object.values(p).join(" "));
     return q.every(m => texte.includes(m));
@@ -286,7 +336,7 @@ function afficher(){
     const url = lienOpenrunner(p.openrunner);
     const th = heures(p, niveauAff), tp = th === null ? "" : formatTemps(th);
     const dv = num(p.denivele);
-    const niv = dv === null ? "" : dv < 1000 ? "n1" : dv < 1500 ? "n2" : dv <= 2000 ? "n3" : "n4";
+    const niv = dv === null ? "" : dv < 1000 ? "n1" : dv < 1500 ? "n2" : dv <= 2000 ? "n3" : dv <= 2500 ? "n4" : dv <= 3000 ? "n5" : "n6";
     const detail = p.consigne || "";
     return `<article class="parcours ${niv}">
       <div>
@@ -295,11 +345,12 @@ function afficher(){
         <div class="chiffres">
           ${p.km?`<div class="c-km"><b>${esc(p.km)}</b><span>km</span></div>`:""}
           ${p.denivele?`<div class="c-dp"><b>${esc(p.denivele)}</b><span>m D+</span></div>`:""}
-          ${tp?`<div class="c-t"><b>${esc(tp)}</b><span>estimé ${esc(niveauAff)}</span></div>`:""}
+          ${tp?`<div class="c-t nv-${esc(niveauAff)}"><b>${esc(tp)}</b><span>estimé ${esc(niveauAff)}</span></div>`:""}
         </div>
       </div>
       <div class="actions">
         ${url?`<a class="secondaire" href="${esc(url)}" target="_blank" rel="noopener"><button class="secondaire" type="button" tabindex="-1" style="width:100%">Voir le tracé</button></a>`:""}
+        <button class="primaire" type="button" data-i="${tous.indexOf(p)}">Planifier</button>
       </div>
       ${detail?`<details><summary>Consignes Départ</summary><p>${esc(detail)}</p></details>`:""}
     </article>`;
@@ -308,6 +359,135 @@ function afficher(){
 
 ["q","f-secteur","f-depart","f-plage","f-deniv","f-niveau","f-temps","f-createur","tri"].forEach(id => $(id).addEventListener("input", afficher));
 $("raz").onclick = () => { ["q","f-secteur","f-depart","f-plage","f-deniv","f-temps","f-createur","tri"].forEach(id => $(id).value=""); afficher(); };
+
+// ===== Planification dans l'Agenda =====
+let niveauxAgenda = [];   // libellés de la colonne L de l'Agenda, fournis par le script
+let occupes = {};         // { "2026-11-20": { "E-Bleu": { pilote:"…", parcours:"…" } } }
+
+// Codes de l'Agenda (colonne L) : E-Bleu, E-Orange, P-Rouge, P-Noir ; la page affiche Bleu, Orange, Rouge, Noir
+const CODES = ["E-Bleu", "E-Orange", "P-Rouge", "P-Noir"];
+const AFFICHAGE = { "E-Bleu":"Bleu", "E-Orange":"Orange", "E-Rouge":"Orange", "P-Rouge":"Rouge", "P-Noir":"Noir" };  // E-Rouge = ancien code
+const nomN = n => AFFICHAGE[n] || n;
+const couleurDe = lib => AFFICHAGE[lib] || ["Bleu","Orange","Rouge","Noir"].find(c => norm(lib).includes(norm(c))) || null;
+const isoLocal = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+
+function remplirDates(){
+  let html = "";
+  for (let i = 1; i <= 6; i++){            // de demain à J+6 (le jour même n'est jamais proposé)
+    const d = new Date(); d.setDate(d.getDate() + i);
+    let l = d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" });
+    l = l.charAt(0).toUpperCase() + l.slice(1);
+    html += `<option value="${isoLocal(d)}">${esc(l)}</option>`;
+  }
+  $("p-date").innerHTML = html;
+}
+
+function msg(t, cls){ const m = $("msg"); m.textContent = t || ""; m.className = cls || ""; }
+
+function majNiveaux(){
+  const sel = $("p-niveau"), actuel = sel.value;
+  sel.innerHTML = niveauxAgenda.map(n => `<option value="${esc(n)}">${esc(nomN(n))}</option>`).join("");
+  sel.value = niveauxAgenda.includes(actuel) ? actuel
+            : (niveauxAgenda.find(n => couleurDe(n) === $("f-niveau").value) || niveauxAgenda[0] || "");
+  avertir();
+}
+
+// Avertissement en direct si la date + le niveau choisis sont déjà planifiés
+function avertir(){
+  const jour = occupes[$("p-date").value] || {}, niv = $("p-niveau").value;
+  const o = jour[niv] || jour[nomN(niv)];
+  if (o) msg("⚠ Une sortie est déjà planifiée" + (o.pilote ? " (pilote : " + o.pilote + ")" : "")
+           + (o.parcours ? " sur « " + o.parcours + " »" : "") + ". Si vous continuez, elle sera remplacée.", "ko");
+  else msg("");
+}
+
+function toast(t){
+  const el = $("toast"); el.textContent = t; el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 3000);
+}
+
+async function ouvrir(i){
+  courant = tous[i];
+  $("dlg-parcours").textContent = [courant.secteur, courant.depart, courant.km ? courant.km + " km" : "", courant.denivele ? courant.denivele + " m D+" : ""].filter(Boolean).join(" · ");
+  remplirDates();
+  niveauxAgenda = CODES.slice();             // les codes viennent de la page, jamais du script
+  occupes = {};
+  $("p-niveau").innerHTML = "";
+  majNiveaux();
+  $("p-valider").disabled = false;
+  $("p-consigne").value = "";
+  try { $("p-nom").value = localStorage.getItem("pilote") || ""; } catch(e){}
+  msg("");
+  $("dlg").showModal();
+  try {                                    // niveaux et sorties déjà planifiées, lus dans l'Agenda
+    const r = await fetch(API_URL + "?action=dispos");
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.erreur || "Erreur du script");
+    occupes = d.occupes || {};
+    if (Array.isArray(d.dates)){            // seules les dates qui existent dans l'Agenda sont proposées
+      const ok = new Set(d.dates);
+      [...$("p-date").options].forEach(o => { if (!ok.has(o.value)) o.remove(); });
+      if (!$("p-date").options.length){
+        msg("Aucune date de demain à J+6 n’existe dans l’Agenda.", "ko");
+        $("p-valider").disabled = true;
+        return;
+      }
+    }
+    majNiveaux();
+    if (!d.occupes) msg("Le script de la banque n’est pas à jour (nouvelle version à déployer) : les sorties déjà planifiées ne sont pas signalées.", "ko");
+  } catch(e){
+    console.error(e);
+    msg("Lecture de l’Agenda impossible : les sorties déjà planifiées ne sont pas signalées.", "ko");
+  }
+}
+
+async function envoi(remplacer){
+  const niveau = $("p-niveau").value, nom = $("p-nom").value.trim();
+  if (!niveau || !nom) return;
+  const th = heures(courant, couleurDe(niveau));
+  const data = {
+    date: $("p-date").value, niveau, nom,
+    createur: courant.createur, depart: courant.depart,
+    openrunner: ((String(courant.openrunner || "").match(/(\d{5,})/) || [])[1]) || "",   // N° seul, comme dans la colonne C de l'Agenda
+    km: courant.km, denivele: courant.denivele, etapes: courant.etapes,
+    consigne: $("p-consigne").value.trim(), secteur: courant.secteur,
+    temps: th === null ? "" : formatTemps(th),
+    remplacer: !!remplacer
+  };
+  $("p-valider").disabled = true; msg("Enregistrement…");
+  try {
+    const r = await fetch(API_URL, { method:"POST", body: JSON.stringify(data) });
+    const d = await r.json();
+    if (!d.ok && d.code === "deja"){
+      $("p-valider").disabled = false; avertir();
+      const txt = "Une sortie est déjà planifiée à cette date pour le niveau " + nomN(niveau)
+        + (d.pilote ? " (pilote : " + d.pilote + ")" : "") + (d.parcours ? ", parcours « " + d.parcours + " »" : "")
+        + ".\n\nSi vous continuez, elle sera ÉCRASÉE par celle-ci. Voulez-vous la remplacer ?";
+      if (remplacer){ msg("Le script de la banque n’est pas à jour : le remplacement est refusé. Déployez la nouvelle version.", "ko"); return; }
+      if (confirm(txt)) return envoi(true);
+      return;
+    }
+    if (!d.ok){
+      msg(d.erreur || "Erreur lors de l’enregistrement.", "ko");
+      $("p-valider").disabled = false;
+      return;
+    }
+    try { localStorage.setItem("pilote", nom); } catch(e){}
+    $("dlg").close();
+    toast("Sortie planifiée dans l’Agenda ✔");
+    $("p-valider").disabled = false;
+  } catch(err){
+    console.error(err);
+    msg("Impossible d’enregistrer. Réessayez.", "ko");
+    $("p-valider").disabled = false;
+  }
+}
+
+$("liste").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) ouvrir(+b.dataset.i); });
+$("p-date").addEventListener("change", avertir);
+$("p-niveau").addEventListener("change", avertir);
+$("p-annuler").onclick = () => $("dlg").close();
+$("frm").addEventListener("submit", ev => { ev.preventDefault(); envoi(false); });
 
 charger();
 </script>
