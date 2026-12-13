@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCC - Agenda Route</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #f4f6f8;
+    }
+    header {
+      background: #1e293b;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-planifier {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-planifier:hover { background: #1d4ed8; }
+    .btn-rafraichir {
+      background: #475569;
+      color: white;
+    }
+    .btn-rafraichir:hover { background: #334155; }
+    #statut {
+      font-size: 0.85rem;
+      color: #93c5fd;
+      margin-right: 10px;
+      display: none;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Agenda des sorties Route</h1>
+    <div class="actions">
+      <span id="statut">Mise à jour de l'agenda…</span>
+      <button type="button" class="btn-rafraichir" onclick="rafraichirAgenda()">↻ Actualiser</button>
+      <button type="button" class="btn-planifier" onclick="ouvrirBanque()">+ Planifier une sortie</button>
+    </div>
+  </header>
+
+  <iframe id="cadre-agenda" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQQdL9uOStsxmMX50VKe0RlU8k6tZAAbqlyAqyVQtCxHzivWSGu7MRkkkSzphGS9ni6T33kA6L73IzQ/pubhtml"></iframe>
+
+  <script>
+    const URL_BASE_AGENDA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQQdL9uOStsxmMX50VKe0RlU8k6tZAAbqlyAqyVQtCxHzivWSGu7MRkkkSzphGS9ni6T33kA6L73IzQ/pubhtml";
+    const iframe = document.getElementById("cadre-agenda");
+    const statut = document.getElementById("statut");
+
+    function rafraichirAgenda() {
+      statut.style.display = "inline";
+      // Ajoute un paramètre unique pour forcer le navigateur à recharger la feuille
+      iframe.src = URL_BASE_AGENDA + "?maj=" + Date.now();
+      setTimeout(() => { statut.style.display = "none"; }, 2500);
+    }
+
+    function ouvrirBanque() {
+      // Ouvre rech_banque.html dans un nouvel onglet
+      const ongletBanque = window.open("rech_banque.html", "_blank");
+      
+      if (!ongletBanque) {
+        alert("Votre navigateur a bloqué l'ouverture de l'onglet. Autorisez les fenêtres pop-up pour ce site.");
+        return;
+      }
+
+      // Surveille toutes les 500 ms si l'onglet rech_banque.html a été fermé
+      const surveillance = setInterval(() => {
+        if (ongletBanque.closed) {
+          clearInterval(surveillance);
+          rafraichirAgenda();
+        }
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>
