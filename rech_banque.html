@@ -212,7 +212,7 @@ summary{font-weight:600}
   <form id="frm">
     <div><label for="p-date">Date</label><select id="p-date"></select></div>
     <div><label for="p-niveau">Niveau</label><select id="p-niveau"></select></div>
-    <div><label for="p-nom">Nom du pilote</label><input id="p-nom" required autocomplete="name"></div>
+    <div><label for="p-nom">Nom du pilote</label><input id="p-nom" autocomplete="name"></div>
     <div><label for="p-consigne">Consignes de départ</label><textarea id="p-consigne" rows="4"></textarea></div>
     <div id="msg" aria-live="polite"></div>
     <div class="btns">
@@ -443,7 +443,7 @@ async function ouvrir(i){
 
 async function envoi(remplacer){
   const niveau = $("p-niveau").value, nom = $("p-nom").value.trim();
-  if (!niveau || !nom) return;
+  if (!niveau) return;
   const th = heures(courant, couleurDe(niveau));
   const data = {
     date: $("p-date").value, niveau, nom,
