@@ -79,13 +79,6 @@
       border: none;
       background: white;
     }
-        .btn-fermer {
-      background: rgba(255, 255, 255, 0.12);
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-    }
-    .btn-fermer:hover { background: rgba(255, 255, 255, 0.25); }
-
   </style>
 </head>
 <body>
@@ -98,7 +91,6 @@
       <button type="button" class="btn-mail" id="btn-mail" onclick="declencherMail()">Envoyer mail</button>
       <button type="button" class="btn-inscription" onclick="ouvrirInscription()">Inscription</button>
       <button type="button" class="btn-planifier" onclick="ouvrirBanque()">+ Planifier une sortie</button>
-      <button type="button" class="btn-fermer" onclick="fermerPage()" aria-label="Fermer la page">✕ Fermer</button>
     </div>
   </header>
 
@@ -216,16 +208,6 @@
       const ongletBanque = window.open("rech_banque.html", "_blank");
       surveillerOnglet(ongletBanque);
     }
-
-    function fermerPage() {
-      if (window.google && google.script && google.script.host) {
-        google.script.host.close();
-      } else {
-        window.close();
-        if (window.history.length > 1) window.history.back();
-      }
-    }
-
   </script>
 
 </body>
