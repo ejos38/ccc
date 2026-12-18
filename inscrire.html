@@ -141,11 +141,44 @@
         .zone-bouton-comm { display: flex !important; justify-content: flex-end !important; width: 100%; margin-bottom: 4px !important; }
         .zone-bouton-comm button { background-color: #28a745 !important; color: white !important; font-weight: bold; border: none; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
         .no-sortie { color: #dc3545; font-style: italic; }
+
+/* Barre supérieure regroupant les onglets à gauche et le bouton Fermer à droite */
+.ligne-haute-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+.zone-onglets {
+    flex: 1;
+}
+.btn-fermer {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s;
+}
+.btn-fermer:hover {
+    background: #5a6268;
+}
+
+
     </style>
 </head>
 <body>
     <div class="zone-entete">
-        <div id="barre-onglets" class="zone-onglets"></div>
+        <div class="ligne-haute-entete">
+            <div id="barre-onglets" class="zone-onglets"></div>
+            <button type="button" class="btn-fermer" onclick="fermerPage()" aria-label="Fermer la page">✕ Fermer</button>
+        </div>
         <div class="conteneur-details-logo">
             <div class="bloc-affichage-carrousel">
                 <div id="carrousel-boutons" class="barre-niveaux-carrousel"></div>
@@ -447,6 +480,16 @@
             cacheCommentaires.push({ nom: cNom, message: cMsg, idUnique: idUniqueActif }); filtrerCommentaires(); document.getElementById('comm-msg').value = "";
             try { await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: "commenter", nom: cNom, message: cMsg, idUnique: idUniqueActif }) }); } catch(err) { console.error(err); }
         });
+
+        function fermerPage() {
+            if (window.google && google.script && google.script.host) {
+                google.script.host.close();
+            } else {
+                window.close();
+                if (window.history.length > 1) window.history.back();
+            }
+        }
+
 
         chargerDonnees();
     </script>
