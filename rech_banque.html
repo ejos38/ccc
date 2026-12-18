@@ -133,13 +133,37 @@ summary{font-weight:600}
 .groupe-temps{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:440px){.groupe-temps{grid-column:auto}}
 @media (max-width:560px){.parcours{grid-template-columns:1fr}.actions{flex-direction:row}.actions>*{flex:1}}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-fermer {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.btn-fermer:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
 </style>
 </head>
 <body>
 <header>
-  <h1><span aria-hidden="true">⛰️</span> Banque de parcours</h1>
-  <p>Cherchez un parcours parmi la banque grâce aux filtres.</p>
+  <div>
+    <h1><span aria-hidden="true">⛰️</span> Banque de parcours</h1>
+    <p>Cherchez un parcours parmi la banque grâce aux filtres.</p>
+  </div>
+  <button type="button" class="btn-fermer" id="btn-fermer" aria-label="Fermer la page">✕ Fermer</button>
 </header>
+
 
 <main>
   <section class="filtres" aria-label="Filtres">
@@ -490,6 +514,18 @@ $("p-date").addEventListener("change", avertir);
 $("p-niveau").addEventListener("change", avertir);
 $("p-annuler").onclick = () => $("dlg").close();
 $("frm").addEventListener("submit", ev => { ev.preventDefault(); envoi(false); });
+
+$("btn-fermer").onclick = () => {
+  // Si ouvert dans une modale / sidebar Google Apps Script :
+  if (window.google && google.script && google.script.host) {
+    google.script.host.close();
+  } else {
+    // Sinon, tentative de fermeture de l'onglet ou retour arrière :
+    window.close();
+    if (window.history.length > 1) window.history.back();
+  }
+};
+
 
 charger();
 </script>
