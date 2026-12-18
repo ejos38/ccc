@@ -169,6 +169,31 @@
 .btn-fermer:hover {
     background: #5a6268;
 }
+.actions-entete {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.btn-actualiser {
+    background: #17a2b8;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+.btn-actualiser:hover {
+    background: #138496;
+}
+.btn-actualiser:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
 
 
     </style>
@@ -177,6 +202,7 @@
     <div class="zone-entete">
         <div class="ligne-haute-entete">
             <div id="barre-onglets" class="zone-onglets"></div>
+            <button type="button" class="btn-actualiser" id="btn-actualiser" onclick="actualiserPage()" aria-label="Actualiser">↻ Actualiser</button>
             <button type="button" class="btn-fermer" onclick="fermerPage()" aria-label="Fermer la page">✕ Fermer</button>
         </div>
         <div class="conteneur-details-logo">
@@ -487,6 +513,21 @@
             } else {
                 window.close();
                 if (window.history.length > 1) window.history.back();
+            }
+        }
+        async function actualiserPage() {
+            const btn = document.getElementById('btn-actualiser');
+            const jourSauvegarde = idUniqueActif;
+            btn.disabled = true;
+            btn.innerText = "↻ Mise à jour...";
+            try {
+                await chargerDonnees();
+                if (jourSauvegarde && document.getElementById("btn_" + jourSauvegarde)) {
+                    basculerJour(jourSauvegarde);
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "↻ Actualiser";
             }
         }
 
