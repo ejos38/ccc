@@ -103,9 +103,6 @@
             font-size: 13px; 
         }
 
-
-
-
         .gauche { text-align: left !important; font-weight: bold; }
         .btn-danger { background: #DC3545; display: none; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 15px; }
         button { background: #007BFF; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
@@ -203,10 +200,25 @@
     cursor: wait;
 }
 
+.filigrane-test {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 6vw; /* S'adapte automatiquement à la taille de l'écran */
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: rgba(255, 0, 0, 0.15); /* Rouge très transparent */
+    white-space: nowrap;
+    pointer-events: none; /* Permet de cliquer à travers le texte */
+    user-select: none; /* Empêche de sélectionner le texte par erreur */
+    z-index: 9999; /* S'assure que le texte reste au-dessus de tout */
+  }
 
     </style>
 </head>
 <body>
+    <div class="filigrane-test">EN COURS DE TEST</div>
     <div class="zone-entete">
         <div class="ligne-haute-entete">
             <div id="barre-onglets" class="zone-onglets"></div>
