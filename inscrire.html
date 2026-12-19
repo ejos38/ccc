@@ -373,7 +373,7 @@
                         openrunnerLink = "<a href='" + urlComplete + "' target='_blank'>Tracé OpenRunner</a>";
                     }
                     let kmTxt = p.km ? p.km.toString().trim() + " km" : "N/C"; let denivTxt = p.deniv ? p.deniv.toString().trim() + " m D+" : "N/C";
-                    blocDetails.innerHTML = "<strong>Départ :</strong> " + (p.depart || "N/C") + (p.pilote ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Pilote :</strong> " + p.pilote : "") + (p.temps ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Temps estimé :</strong> " + p.temps : "") + "<br>" + 
+                    blocDetails.innerHTML = "<strong>Départ :</strong> " + (p.depart || "N/C") + (p.pilote ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Référent :</strong> " + p.pilote : "") + (p.temps ? " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Temps estimé :</strong> " + p.temps : "") + "<br>" + 
                         "<strong>Circuit :</strong> " + openrunnerLink + " (" + kmTxt + " / " + denivTxt + ") &nbsp;•&nbsp; " + p.circuit;
                     
                     const radioBouton = document.querySelector('input[name="niveau"][value="' + p.niveau + '"]');
