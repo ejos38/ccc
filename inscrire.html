@@ -103,6 +103,9 @@
             font-size: 13px; 
         }
 
+
+
+
         .gauche { text-align: left !important; font-weight: bold; }
         .btn-danger { background: #DC3545; display: none; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-left: 15px; }
         button { background: #007BFF; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
@@ -128,16 +131,17 @@
         }
 
 
-        .titre-section-comm { font-size: 14px; font-weight: bold; margin: 4px 0 8px 0 !important; color: #495057; display: flex; align-items: center; }
+        .titre-section-comm { font-size: 14px; font-weight: bold; margin: 4px 0 8px 0 !important; color: #495057; display: flex; align-items: center; flex-wrap: wrap; row-gap: 4px; }
         .pastille-jaune { width: 12px; height: 12px; background-color: #FFD700; border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 4px rgba(255, 215, 0, 0.5); }
         .ligne-comm { background: #ffffff; border: 1px solid #e1e8ed; border-radius: 5px; margin: 0 0 5px 0; text-align: left; line-height: 1.3; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+        .horo { color: #868e96; font-size: 11px; margin-right: 4px; }
         .bulle-nom { color: #0056b3; font-weight: bold; }
         .bulle-nom.niv { color: #fff; padding: 1px 6px; border-radius: 4px; }
         .bulle-nom.niv-E-Bleu { background: #5b95f9; }
         .bulle-nom.niv-E-Orange { background: #ef8a1f; }
         .bulle-nom.niv-P-Rouge { background: #ee4545; }
         .bulle-nom.niv-P-Noir { background: #434343; }
-        .switch-comm { margin-left: auto; display: inline-flex; border: 1px solid #ced4da; border-radius: 14px; overflow: hidden; font-weight: normal; }
+        .switch-comm { margin-left: 12px; display: inline-flex; border: 1px solid #ced4da; border-radius: 14px; overflow: hidden; font-weight: normal; }
         .switch-comm button { border: none; background: #fff; color: #495057; font-size: 12px; padding: 3px 10px; cursor: pointer; }
         .switch-comm button.actif { background: #007BFF; color: #fff; font-weight: bold; }
         .form-comm-horizontal { display: flex; flex-direction: row; gap: 10px; width: 100%; margin-bottom: 8px; }
@@ -199,28 +203,17 @@
     opacity: 0.6;
     cursor: wait;
 }
-/* -----------Filigranne----------- */
-.filigrane-test {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) rotate(-35deg);
-    font-size: 6vw; /* S'adapte automatiquement à la taille de l'écran */
-    font-weight: bold;
-    font-family: Arial, sans-serif;
-    color: rgba(255, 0, 0, 0.15); /* Rouge très transparent */
-    white-space: nowrap;
-    pointer-events: none; /* Permet de cliquer à travers le texte */
-    user-select: none; /* Empêche de sélectionner le texte par erreur */
-    z-index: 9999; /* S'assure que le texte reste au-dessus de tout */
-  }
-/* -----------Filigranne----------- */
+
+
+    
+        /* Filigrane "En cours de test" : supprimer ce bloc CSS et la div .filigrane pour l'enlever */
+        .filigrane { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 9999; overflow: hidden; }
+        .filigrane span { transform: rotate(-30deg); font-size: 12vw; font-weight: bold; color: rgba(220, 53, 69, 0.15); white-space: nowrap; letter-spacing: 2px; user-select: none; }
+        @media (min-width: 900px) { .filigrane span { font-size: 100px; } }
     </style>
 </head>
 <body>
-  <!-- DÉBUT : Filigrane temporaire "En cours de test" -->
-    <div class="filigrane-test">EN COURS DE TEST</div>
-  <!-- FIN : Filigrane temporaire "En cours de test" -->
+    <div class="filigrane"><span>En cours de test</span></div>
     <div class="zone-entete">
         <div class="ligne-haute-entete">
             <div id="barre-onglets" class="zone-onglets"></div>
@@ -308,6 +301,10 @@
         let modeComm = "tous"; // "tous" = tous niveaux de la date, "niveau" = niveau sélectionné de la date
 
         // E-Rouge = ancien code de E-Orange
+        function horodatageMaintenant() {
+            const d = new Date(), z = n => String(n).padStart(2, '0');
+            return z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear() + " " + z(d.getHours()) + ":" + z(d.getMinutes());
+        }
         const normNiveau = n => (n === "E-Rouge" ? "E-Orange" : (n || ""));
         function changerModeComm(mode) {
             modeComm = mode;
@@ -496,7 +493,8 @@
             filtres.forEach(m => {
                 const n = normNiveau(m.niveau);
                 const cls = n ? "bulle-nom niv niv-" + n : "bulle-nom";
-                container.innerHTML += "<p class='ligne-comm' style='font-size:13px !important; padding:4px 8px; margin:0 0 5px 0;'><span class='" + cls + "'>[" + m.nom + "]</span> : " + m.message + "</p>";
+                const horo = m.horodatage ? "<span class='horo'>" + m.horodatage + "</span> " : "";
+                container.innerHTML += "<p class='ligne-comm' style='font-size:13px !important; padding:4px 8px; margin:0 0 5px 0;'>" + horo + "<span class='" + cls + "'>[" + m.nom + "]</span> : " + m.message + "</p>";
             });
         }
 
@@ -546,7 +544,7 @@
 
         document.getElementById('form-commentaire').addEventListener('submit', async function(e) {
             e.preventDefault(); const cNom = document.getElementById('comm-nom').value.trim(); const cMsg = document.getElementById('comm-msg').value.trim(); if (!cNom || !cMsg || !idUniqueActif) return;
-            cacheCommentaires.push({ nom: cNom, message: cMsg, niveau: niveauSelectionneActif, idUnique: idUniqueActif }); filtrerCommentaires(); document.getElementById('comm-msg').value = "";
+            cacheCommentaires.push({ nom: cNom, message: cMsg, niveau: niveauSelectionneActif, horodatage: horodatageMaintenant(), idUnique: idUniqueActif }); filtrerCommentaires(); document.getElementById('comm-msg').value = "";
             try { await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: "commenter", nom: cNom, message: cMsg, niveau: niveauSelectionneActif, idUnique: idUniqueActif }) }); } catch(err) { console.error(err); }
         });
 
@@ -558,33 +556,27 @@
                 if (window.history.length > 1) window.history.back();
             }
         }
-
         async function actualiserPage() {
             const btn = document.getElementById('btn-actualiser');
             const jourSauvegarde = idUniqueActif;
             const niveauSauvegarde = niveauSelectionneActif;
-            
             btn.disabled = true;
             btn.innerText = "↻ Mise à jour...";
-            
             try {
                 await chargerDonnees();
-                
-                // 1. Restaure le jour sélectionné
                 if (jourSauvegarde && document.getElementById("btn_" + jourSauvegarde)) {
                     basculerJour(jourSauvegarde);
-                }
-                
-                // 2. Restaure le niveau sélectionné s'il existe toujours ce jour-là
-                if (niveauSauvegarde) {
-                    const badgeCible = document.querySelector('#carrousel-boutons .badge-niveau.' + niveauSauvegarde);
-                    if (badgeCible) badgeCible.click();
+                    if (niveauSauvegarde) {
+                        const badgeNiveau = document.querySelector('.badge-niveau.' + niveauSauvegarde);
+                        if (badgeNiveau) badgeNiveau.click();
+                    }
                 }
             } finally {
                 btn.disabled = false;
                 btn.innerText = "↻ Actualiser";
             }
         }
+
 
         chargerDonnees();
     </script>
