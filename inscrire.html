@@ -558,22 +558,33 @@
                 if (window.history.length > 1) window.history.back();
             }
         }
+
         async function actualiserPage() {
             const btn = document.getElementById('btn-actualiser');
             const jourSauvegarde = idUniqueActif;
+            const niveauSauvegarde = niveauSelectionneActif;
+            
             btn.disabled = true;
             btn.innerText = "↻ Mise à jour...";
+            
             try {
                 await chargerDonnees();
+                
+                // 1. Restaure le jour sélectionné
                 if (jourSauvegarde && document.getElementById("btn_" + jourSauvegarde)) {
                     basculerJour(jourSauvegarde);
+                }
+                
+                // 2. Restaure le niveau sélectionné s'il existe toujours ce jour-là
+                if (niveauSauvegarde) {
+                    const badgeCible = document.querySelector('#carrousel-boutons .badge-niveau.' + niveauSauvegarde);
+                    if (badgeCible) badgeCible.click();
                 }
             } finally {
                 btn.disabled = false;
                 btn.innerText = "↻ Actualiser";
             }
         }
-
 
         chargerDonnees();
     </script>
