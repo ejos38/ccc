@@ -43,10 +43,6 @@
       cursor: pointer;
       transition: background 0.2s, opacity 0.2s;
     }
-    button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
     .btn-planifier {
       background: #2563eb;
       color: white;
@@ -57,11 +53,6 @@
       color: white;
     }
     .btn-inscription:hover { background: #15803d; }
-    .btn-mail {
-      background: #d97706;
-      color: white;
-    }
-    .btn-mail:hover { background: #b45309; }
     .btn-rafraichir {
       background: rgba(255, 255, 255, 0.18);
       color: white;
@@ -88,7 +79,6 @@
     <div class="actions">
       <span id="statut">Mise à jour de l'agenda…</span>
       <button type="button" class="btn-rafraichir" onclick="rafraichirAgenda()">↻ Actualiser</button>
-      <button type="button" class="btn-mail" id="btn-mail" onclick="declencherMail()">Envoyer mail</button>
       <button type="button" class="btn-inscription" onclick="ouvrirInscription()">Inscription</button>
       <button type="button" class="btn-planifier" onclick="ouvrirBanque()">+ Planifier une sortie</button>
     </div>
@@ -109,18 +99,6 @@
     ];
     const URL_BASE_AGENDA = morceauxAgenda.join("");
 
-    // 2. Identifiant de votre déploiement Google Apps Script (entre /s/ et /exec)
-    const ID_SCRIPT_MAIL = "AKfycbwl2zlS4VfckM8wW4qEOICob7kqooBl8cJf6Qjy1Z5i0NlZoMFoLPN4MoKHRxGWlTEe";
-    const morceauxScript = [
-      "https://",
-      "script.",
-      "google",
-      ".com/macros/s/",
-      ID_SCRIPT_MAIL,
-      "/exec?cle=CCC2026"
-    ];
-    const URL_SCRIPT_MAIL = morceauxScript.join("");
-
     const URL_INSCRIPTION = "inscrire.html";
     const iframe = document.getElementById("cadre-agenda");
     const statut = document.getElementById("statut");
@@ -138,52 +116,6 @@
     function rafraichirAgenda() {
       afficherStatut("Mise à jour de l'agenda…", 2500);
       iframe.src = URL_BASE_AGENDA + "&maj=" + Date.now();
-    }
-
-    async function declencherMail() {
-      const btn = document.getElementById("btn-mail");
-      btn.disabled = true;
-      afficherStatut("Vérification du dernier envoi…", 0);
-
-      try {
-        // Étape 1 : Récupère l'horodatage du dernier envoi
-        const repInfo = await fetch(URL_SCRIPT_MAIL + "&action=info");
-        const info = await repInfo.json();
-        if (!info.ok) {
-          afficherStatut("Erreur : " + (info.erreur || "accès refusé"), 5000);
-          btn.disabled = false;
-          return;
-        }
-
-        statut.style.display = "none";
-
-        // Étape 2 : Demande confirmation avec la date/heure du dernier envoi
-        let question = "Envoyer maintenant le mail « Sorties de la semaine " + (info.semaine || "") + " » à " + info.destinataire + " ?";
-        if (info.dernier) {
-          question += "\n\n⚠️ Dernier envoi effectué le : " + info.dernier;
-        }
-
-        if (!confirm(question)) {
-          btn.disabled = false;
-          return;
-        }
-
-        // Étape 3 : Envoie le mail si confirmé
-        afficherStatut("Envoi du mail en cours…", 0);
-        const repEnvoi = await fetch(URL_SCRIPT_MAIL + "&action=envoyer");
-        const res = await repEnvoi.json();
-
-        if (res.ok) {
-          afficherStatut("Mail envoyé ✔ (" + res.dernier + ")", 5000);
-        } else {
-          afficherStatut("Erreur : " + (res.erreur || "échec de l'envoi"), 5000);
-        }
-      } catch (err) {
-        console.error(err);
-        afficherStatut("Erreur réseau lors de l'envoi", 5000);
-      } finally {
-        btn.disabled = false;
-      }
     }
 
     function surveillerOnglet(onglet) {
